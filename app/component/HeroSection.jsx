@@ -145,9 +145,9 @@ export default function HeroSection() {
             style={{
               padding: 'clamp(16px 24px, 4vw, 20px 40px)',
               fontSize: 'clamp(14px, 3vw, 18px)',
-              borderRadius: '16px',
+              // borderRadius: '16px',
               letterSpacing: '0.5px',
-              minWidth: '160px'
+              minWidth: '250px'
             }}
           >
             Start Crafting PDFs
@@ -161,8 +161,9 @@ export default function HeroSection() {
             style={{
               padding: 'clamp(16px 24px, 4vw, 20px 40px)',
               fontSize: 'clamp(14px, 3vw, 18px)',
-              borderRadius: '16px',
-              minWidth: '140px'
+              // borderRadius: '16px',
+              minWidth: '200px',
+              height: '70px',
             }}
           >
             Explore Tools

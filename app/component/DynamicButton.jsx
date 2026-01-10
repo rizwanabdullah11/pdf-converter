@@ -21,15 +21,15 @@ export default function DynamicButton({
       case 'primary':
         return {
           background: disabled || loading 
-            ? COLORS.textSecondary 
-            : `linear-gradient(135deg, ${COLORS.primary} 0%, ${COLORS.accent} 100%)`,
+            ? COLORS.gray400 
+            : `linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%)`,
           color: COLORS.white,
           border: 'none',
           boxShadow: disabled || loading 
             ? 'none' 
-            : `0 4px 15px ${COLORS.primary}30`,
-          '--hover-shadow': `0 8px 25px ${COLORS.primary}40`,
-          '--hover-transform': 'translateY(-2px) scale(1.02)'
+            : `0 4px 12px rgba(79, 70, 229, 0.25)`, // More subtle shadow
+          '--hover-shadow': `0 6px 20px rgba(79, 70, 229, 0.35)`,
+          '--hover-transform': 'translateY(-2px)' // Less dramatic lift
         };
       case 'secondary':
         return {
@@ -45,11 +45,12 @@ export default function DynamicButton({
         return {
           background: 'transparent',
           color: COLORS.textPrimary,
-          border: `2px solid ${COLORS.border}`,
+          border: `1px solid ${COLORS.gray300}`, // Thinner border
           boxShadow: 'none',
-          '--hover-border': COLORS.primary,
-          '--hover-bg': `${COLORS.primary}05`,
-          '--hover-transform': 'translateY(-1px)'
+          '--hover-border': '#4F46E5',
+          '--hover-bg': 'rgba(79, 70, 229, 0.05)',
+          '--hover-color': '#4F46E5',
+          '--hover-transform': 'translateY(-1px)' // Subtle lift
         };
       case 'ghost':
         return {
@@ -93,28 +94,28 @@ export default function DynamicButton({
         return {
           padding: '8px 16px',
           fontSize: '14px',
-          borderRadius: '8px',
+          borderRadius: '12px', // Moderately rounded, not pill-shaped
           minHeight: '36px'
         };
       case 'medium':
         return {
           padding: '12px 24px',
           fontSize: '16px',
-          borderRadius: '10px',
+          borderRadius: '12px', // Moderately rounded, not pill-shaped
           minHeight: '44px'
         };
       case 'large':
         return {
-          padding: '16px 32px',
-          fontSize: '18px',
-          borderRadius: '12px',
-          minHeight: '52px'
+          padding: '14px 28px',
+          fontSize: '16px',
+          borderRadius: '12px', // Moderately rounded, not pill-shaped
+          minHeight: '48px'
         };
       default:
         return {
           padding: '12px 24px',
           fontSize: '16px',
-          borderRadius: '10px',
+          borderRadius: '12px', // Moderately rounded, not pill-shaped
           minHeight: '44px'
         };
     }
@@ -134,6 +135,7 @@ export default function DynamicButton({
     width: fullWidth ? '100%' : 'auto',
     textDecoration: 'none',
     userSelect: 'none',
+    letterSpacing: '0.025em', // Slight letter spacing for better readability
     ...getSizeStyles(),
     ...getVariantStyles(),
     ...style
@@ -194,6 +196,9 @@ export default function DynamicButton({
     if (variantStyles['--hover-border']) {
       button.style.borderColor = variantStyles['--hover-border'];
     }
+    if (variantStyles['--hover-color']) {
+      button.style.color = variantStyles['--hover-color'];
+    }
 
     // Add glow effect for primary buttons
     if (variant === 'primary' && !disabled && !loading) {
@@ -217,7 +222,8 @@ export default function DynamicButton({
       button.style.backgroundColor = COLORS.white;
     } else if (variant === 'outline') {
       button.style.backgroundColor = 'transparent';
-      button.style.borderColor = COLORS.border;
+      button.style.borderColor = COLORS.gray300;
+      button.style.color = COLORS.textPrimary;
     } else if (variant === 'ghost') {
       button.style.backgroundColor = 'transparent';
     }
