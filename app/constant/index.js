@@ -5,8 +5,8 @@ export { TOOL_CATEGORIES, PDF_TOOLS } from './tools';
 // App configuration
 export const APP_CONFIG = {
   name: 'PDFCraft',
-  tagline: 'Transform your PDFs with professional precision',
-  description: 'The ultimate PDF toolkit for modern professionals. Edit, convert, and optimize your documents with cutting-edge technology.',
+  tagline: 'Transform your PDFs with ease',
+  description: 'Free PDF toolkit for everyone. Edit, convert, and optimize your documents with our easy-to-use tools.',
   version: '1.0.0'
 };
 

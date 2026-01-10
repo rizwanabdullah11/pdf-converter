@@ -18,11 +18,13 @@ export default function ToolsGrid() {
   };
 
   return (
-    <section style={{
-      padding: '80px 0 100px',
-      backgroundColor: COLORS.white,
-      position: 'relative'
-    }}>
+    <section 
+      id="tools-section"
+      style={{
+        padding: '80px 0 100px',
+        backgroundColor: COLORS.white,
+        position: 'relative'
+      }}>
       {/* Background decoration */}
       <div style={{
         position: 'absolute',

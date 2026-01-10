@@ -6,6 +6,7 @@ import { Scissors } from 'lucide-react';
 import FileUpload from '../../component/FileUpload';
 import ProcessingStatus from '../../component/ProcessingStatus';
 import { PDFProcessor } from '../../lib/pdfUtils';
+import { DynamicButton } from '../../component';
 
 export default function SplitPDFPage() {
   const [files, setFiles] = useState([]);
@@ -102,22 +103,15 @@ export default function SplitPDFPage() {
 
         {files.length > 0 && status !== 'processing' && (
           <div style={{ textAlign: 'center', marginBottom: '24px' }}>
-            <button
+            <DynamicButton
+              variant="primary"
+              size="large"
               onClick={handleSplit}
-              style={{
-                backgroundColor: COLORS.primary,
-                color: COLORS.white,
-                border: 'none',
-                padding: '16px 32px',
-                borderRadius: '8px',
-                fontSize: '16px',
-                fontWeight: '600',
-                cursor: 'pointer',
-                transition: 'background-color 0.3s ease'
-              }}
+              icon={Scissors}
+              fullWidth={false}
             >
               Split PDF into Pages
-            </button>
+            </DynamicButton>
           </div>
         )}
 

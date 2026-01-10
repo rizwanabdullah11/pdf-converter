@@ -1,7 +1,9 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import { COLORS } from '../constant';
-import { Monitor, Smartphone, Building2 } from 'lucide-react';
+import { Monitor, Smartphone, Building2, Sparkles } from 'lucide-react';
+import { DynamicButton } from './index';
 
 // Icon mapping for dynamic rendering
 const iconMap = {
@@ -11,6 +13,15 @@ const iconMap = {
 };
 
 export default function FeaturesSection() {
+  const router = useRouter();
+
+  const handleExploreFeatures = () => {
+    // Scroll to tools section
+    const toolsSection = document.getElementById('tools-section');
+    if (toolsSection) {
+      toolsSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
   const features = [
     {
       icon: 'Monitor',
@@ -24,12 +35,13 @@ export default function FeaturesSection() {
       description: 'Your favorite tools, right in your pocket. Keep working on your projects anytime, anywhere.',
       color: COLORS.secondary
     },
-    {
-      icon: 'Building2',
-      title: 'Built for business',
-      description: 'Automate document management, onboard teams easily, and scale with flexible enterprise plans.',
-      color: COLORS.accent
-    }
+    // Commented out business/enterprise features
+    // {
+    //   icon: 'Building2',
+    //   title: 'Built for business',
+    //   description: 'Automate document management, onboard teams easily, and scale with flexible enterprise plans.',
+    //   color: COLORS.accent
+    // }
   ];
 
   return (
@@ -188,29 +200,20 @@ export default function FeaturesSection() {
           textAlign: 'center',
           marginTop: '80px'
         }}>
-          <button style={{
-            background: `linear-gradient(135deg, ${COLORS.primary} 0%, ${COLORS.primaryDark} 100%)`,
-            color: COLORS.white,
-            border: 'none',
-            padding: '18px 36px',
-            borderRadius: '16px',
-            fontSize: '16px',
-            fontWeight: '600',
-            cursor: 'pointer',
-            transition: 'all 0.3s ease',
-            boxShadow: '0 8px 25px rgba(229, 62, 62, 0.3)',
-            letterSpacing: '0.5px'
-          }}
-          onMouseEnter={(e) => {
-            e.target.style.transform = 'translateY(-3px)';
-            e.target.style.boxShadow = '0 12px 35px rgba(229, 62, 62, 0.4)';
-          }}
-          onMouseLeave={(e) => {
-            e.target.style.transform = 'translateY(0)';
-            e.target.style.boxShadow = '0 8px 25px rgba(229, 62, 62, 0.3)';
-          }}>
+          <DynamicButton
+            variant="primary"
+            size="large"
+            onClick={handleExploreFeatures}
+            icon={Sparkles}
+            style={{
+              padding: '18px 36px',
+              fontSize: '16px',
+              borderRadius: '16px',
+              letterSpacing: '0.5px'
+            }}
+          >
             Explore All Features
-          </button>
+          </DynamicButton>
         </div>
       </div>
     </section>
