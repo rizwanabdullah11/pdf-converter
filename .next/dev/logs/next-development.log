@@ -1,0 +1,8 @@
+[00:00:03.013] Server  LOG     ✓ Ready in 2.2s
+[00:01:00.199] Server  LOG     ○ Compiling / ...
+[00:01:13.071] Server  WARN    ⚠ Unsupported metadata viewport is configured in metadata export in /. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+[00:02:25.183] Server  WARN    ⚠ Unsupported metadata viewport is configured in metadata export in /. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+[00:03:59.404] Server  LOG     ✓ Compiled in 571ms
+[00:04:04.586] Server  LOG     ✓ Compiled in 234ms

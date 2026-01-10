@@ -18,7 +18,7 @@ export default function ToolCard({ tool, onClick }) {
         cursor: 'pointer',
         transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
         position: 'relative',
-        height: '200px',
+        minHeight: '240px',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
@@ -163,7 +163,7 @@ export default function ToolCard({ tool, onClick }) {
         margin: 0,
         overflow: 'hidden',
         display: '-webkit-box',
-        WebkitLineClamp: 2,
+        WebkitLineClamp: 3,
         WebkitBoxOrient: 'vertical',
         position: 'relative',
         zIndex: 1
