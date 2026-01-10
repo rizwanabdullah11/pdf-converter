@@ -1,9 +1,30 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import { COLORS, APP_CONFIG } from '../constant';
-import { Wrench, Shield, Zap, Star } from 'lucide-react';
+import { Wrench, Shield, Zap, Star, Play } from 'lucide-react';
+import { DynamicButton } from './index';
 
 export default function HeroSection() {
+  const router = useRouter();
+
+  const handleStartCrafting = () => {
+    // Scroll to tools section or navigate to tools page
+    const toolsSection = document.getElementById('tools-section');
+    if (toolsSection) {
+      toolsSection.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      router.push('/#tools');
+    }
+  };
+
+  const handleExploreTools = () => {
+    // Scroll to tools section
+    const toolsSection = document.getElementById('tools-section');
+    if (toolsSection) {
+      toolsSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
   return (
     <section style={{
       background: `linear-gradient(135deg, ${COLORS.backgroundSecondary} 0%, ${COLORS.white} 100%)`,
@@ -53,28 +74,28 @@ export default function HeroSection() {
       <div style={{
         maxWidth: '900px',
         margin: '0 auto',
-        padding: '0 24px',
+        padding: '0 16px',
         position: 'relative',
         zIndex: 1
       }}>
-        <div style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '10px',
-          background: `linear-gradient(135deg, ${COLORS.primary}15 0%, ${COLORS.accent}10 100%)`,
-          border: `2px solid ${COLORS.primary}30`,
-          color: COLORS.primary,
-          padding: '10px 20px',
-          borderRadius: '25px',
-          fontSize: '14px',
-          fontWeight: '700',
-          marginBottom: '40px',
-          textTransform: 'uppercase',
-          letterSpacing: '1px'
-        }}>
-          <Wrench size={16} />
-          Professional PDF Crafting Platform
-        </div>
+          <div style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '10px',
+            background: `linear-gradient(135deg, ${COLORS.primary}15 0%, ${COLORS.accent}10 100%)`,
+            border: `2px solid ${COLORS.primary}30`,
+            color: COLORS.primary,
+            padding: '10px 20px',
+            borderRadius: '25px',
+            fontSize: '14px',
+            fontWeight: '700',
+            marginBottom: '40px',
+            textTransform: 'uppercase',
+            letterSpacing: '1px'
+          }}>
+            <Wrench size={16} />
+            Free PDF Tools Platform
+          </div>
         
         <h1 style={{
           fontSize: 'clamp(40px, 6vw, 72px)',
@@ -105,67 +126,48 @@ export default function HeroSection() {
           margin: '0 auto 48px',
           fontWeight: '400'
         }}>
-          Transform your document workflow with our comprehensive suite of professional PDF tools. 
+          Transform your document workflow with our comprehensive suite of free PDF tools. 
           Built for precision, speed, and reliability.
         </p>
         
         <div style={{
           display: 'flex',
-          gap: '20px',
+          gap: 'clamp(12px, 3vw, 20px)',
           justifyContent: 'center',
           flexWrap: 'wrap',
           marginBottom: '64px'
         }}>
-          <button style={{
-            background: `linear-gradient(135deg, ${COLORS.primary} 0%, ${COLORS.accent} 100%)`,
-            color: COLORS.white,
-            border: 'none',
-            padding: '20px 40px',
-            borderRadius: '16px',
-            fontSize: '18px',
-            fontWeight: '700',
-            cursor: 'pointer',
-            transition: 'all 0.3s ease',
-            boxShadow: `0 10px 30px ${COLORS.primary}40`,
-            letterSpacing: '0.5px'
-          }}
-          onMouseEnter={(e) => {
-            e.target.style.transform = 'translateY(-4px) scale(1.05)';
-            e.target.style.boxShadow = `0 15px 40px ${COLORS.primary}50`;
-          }}
-          onMouseLeave={(e) => {
-            e.target.style.transform = 'translateY(0) scale(1)';
-            e.target.style.boxShadow = `0 10px 30px ${COLORS.primary}40`;
-          }}>
+          <DynamicButton
+            variant="primary"
+            size="large"
+            onClick={handleStartCrafting}
+            icon={Wrench}
+            style={{
+              padding: 'clamp(16px 24px, 4vw, 20px 40px)',
+              fontSize: 'clamp(14px, 3vw, 18px)',
+              // borderRadius: '16px',
+              letterSpacing: '0.5px',
+              minWidth: '250px'
+            }}
+          >
             Start Crafting PDFs
-          </button>
+          </DynamicButton>
           
-          <button style={{
-            backgroundColor: COLORS.white,
-            color: COLORS.textPrimary,
-            border: `2px solid ${COLORS.border}`,
-            padding: '20px 40px',
-            borderRadius: '16px',
-            fontSize: '18px',
-            fontWeight: '600',
-            cursor: 'pointer',
-            transition: 'all 0.3s ease',
-            boxShadow: '0 4px 12px rgba(0, 0, 0, 0.05)'
-          }}
-          onMouseEnter={(e) => {
-            e.target.style.borderColor = COLORS.primary;
-            e.target.style.color = COLORS.primary;
-            e.target.style.transform = 'translateY(-4px)';
-            e.target.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.1)';
-          }}
-          onMouseLeave={(e) => {
-            e.target.style.borderColor = COLORS.border;
-            e.target.style.color = COLORS.textPrimary;
-            e.target.style.transform = 'translateY(0)';
-            e.target.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.05)';
-          }}>
+          <DynamicButton
+            variant="outline"
+            size="large"
+            onClick={handleExploreTools}
+            icon={Play}
+            style={{
+              padding: 'clamp(16px 24px, 4vw, 20px 40px)',
+              fontSize: 'clamp(14px, 3vw, 18px)',
+              // borderRadius: '16px',
+              minWidth: '200px',
+              height: '70px',
+            }}
+          >
             Explore Tools
-          </button>
+          </DynamicButton>
         </div>
         
         {/* Professional trust indicators */}
@@ -173,16 +175,16 @@ export default function HeroSection() {
           display: 'flex',
           justifyContent: 'center',
           alignItems: 'center',
-          gap: '48px',
+          gap: 'clamp(16px, 5vw, 48px)',
           flexWrap: 'wrap',
           opacity: 0.8
         }}>
           <div style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '10px',
+            gap: '8px',
             color: COLORS.textMuted,
-            fontSize: '15px',
+            fontSize: 'clamp(12px, 2.5vw, 15px)',
             fontWeight: '600'
           }}>
             <div style={{
@@ -193,16 +195,16 @@ export default function HeroSection() {
               alignItems: 'center',
               justifyContent: 'center'
             }}>
-              <Shield size={16} color="white" />
+              <Shield size={14} color="white" />
             </div>
             Bank-Level Security
           </div>
           <div style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '10px',
+            gap: '8px',
             color: COLORS.textMuted,
-            fontSize: '15px',
+            fontSize: 'clamp(12px, 2.5vw, 15px)',
             fontWeight: '600'
           }}>
             <div style={{
@@ -213,16 +215,16 @@ export default function HeroSection() {
               alignItems: 'center',
               justifyContent: 'center'
             }}>
-              <Zap size={16} color="white" />
+              <Zap size={14} color="white" />
             </div>
             Lightning Fast Processing
           </div>
           <div style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '10px',
+            gap: '8px',
             color: COLORS.textMuted,
-            fontSize: '15px',
+            fontSize: 'clamp(12px, 2.5vw, 15px)',
             fontWeight: '600'
           }}>
             <div style={{
@@ -233,9 +235,9 @@ export default function HeroSection() {
               alignItems: 'center',
               justifyContent: 'center'
             }}>
-              <Star size={16} color="white" />
+              <Star size={14} color="white" />
             </div>
-            Professional Grade
+            Free to Use
           </div>
         </div>
       </div>

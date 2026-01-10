@@ -1,8 +1,18 @@
-[00:00:03.013] Server  LOG     ✓ Ready in 2.2s
-[00:01:00.199] Server  LOG     ○ Compiling / ...
-[00:01:13.071] Server  WARN    ⚠ Unsupported metadata viewport is configured in metadata export in /. Please move it to viewport export instead.
+[00:00:04.066] Server  LOG     ✓ Ready in 2.6s
+[00:00:05.747] Server  WARN    ⚠ Unsupported metadata viewport is configured in metadata export in /. Please move it to viewport export instead.
 Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
-[00:02:25.183] Server  WARN    ⚠ Unsupported metadata viewport is configured in metadata export in /. Please move it to viewport export instead.
+[00:00:06.949] Server  WARN    ⚠ Unsupported metadata viewport is configured in metadata export in /. Please move it to viewport export instead.
 Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
-[00:03:59.404] Server  LOG     ✓ Compiled in 571ms
-[00:04:04.586] Server  LOG     ✓ Compiled in 234ms
+[00:00:35.891] Server  LOG     ✓ Compiled in 1341ms
+[00:00:37.601] Server  WARN    ⚠ Unsupported metadata viewport is configured in metadata export in /. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+[00:00:49.159] Server  LOG     ✓ Compiled in 98ms
+[00:00:52.755] Server  WARN    ⚠ Unsupported metadata viewport is configured in metadata export in /. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+[00:01:05.148] Server  LOG     ✓ Compiled in 225ms
+[00:01:12.202] Server  LOG     ✓ Compiled in 96ms
+[00:01:34.123] Server  LOG     ✓ Compiled in 129ms
+[00:01:41.359] Server  LOG     ✓ Compiled in 95ms
+[00:01:46.098] Server  LOG     ✓ Compiled in 129ms
+[00:02:09.879] Server  LOG     ✓ Compiled in 148ms
+[00:02:27.504] Server  LOG     ✓ Compiled in 142ms

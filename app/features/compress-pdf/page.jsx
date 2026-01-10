@@ -6,6 +6,7 @@ import { Archive } from 'lucide-react';
 import FileUpload from '../../component/FileUpload';
 import ProcessingStatus from '../../component/ProcessingStatus';
 import { PDFProcessor } from '../../lib/pdfUtils';
+import { DynamicButton } from '../../component';
 
 export default function CompressPDFPage() {
   const [files, setFiles] = useState([]);
@@ -54,33 +55,36 @@ export default function CompressPDFPage() {
     <div style={{
       minHeight: '100vh',
       backgroundColor: COLORS.backgroundSecondary,
-      padding: '40px 0'
+      padding: 'clamp(20px, 5vw, 40px) 0'
     }}>
       <div style={{
         maxWidth: '800px',
         margin: '0 auto',
-        padding: '0 20px'
+        padding: '0 16px'
       }}>
         <div style={{
           textAlign: 'center',
-          marginBottom: '40px'
+          marginBottom: 'clamp(24px, 6vw, 40px)'
         }}>
           <h1 style={{
-            fontSize: '36px',
+            fontSize: 'clamp(24px, 6vw, 36px)',
             fontWeight: 'bold',
             color: COLORS.textPrimary,
             marginBottom: '16px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: '12px'
+            gap: 'clamp(8px, 2vw, 12px)',
+            flexWrap: 'wrap'
           }}>
-            <Archive size={36} color={COLORS.primary} /> Compress PDF
+            <Archive size={32} color={COLORS.primary} /> 
+            Compress PDF
           </h1>
           <p style={{
-            fontSize: '18px',
+            fontSize: 'clamp(14px, 3vw, 18px)',
             color: COLORS.textSecondary,
-            lineHeight: '1.6'
+            lineHeight: '1.6',
+            padding: '0 16px'
           }}>
             Reduce file size while optimizing for maximal PDF quality.
           </p>
@@ -89,7 +93,7 @@ export default function CompressPDFPage() {
         <div style={{
           backgroundColor: COLORS.white,
           borderRadius: '16px',
-          padding: '32px',
+          padding: 'clamp(20px, 5vw, 32px)',
           marginBottom: '24px'
         }}>
           <FileUpload
@@ -105,7 +109,7 @@ export default function CompressPDFPage() {
           <div style={{
             backgroundColor: COLORS.white,
             borderRadius: '12px',
-            padding: '24px',
+            padding: 'clamp(16px, 4vw, 24px)',
             marginBottom: '24px'
           }}>
             <h3 style={{
@@ -160,22 +164,15 @@ export default function CompressPDFPage() {
 
         {files.length > 0 && status !== 'processing' && (
           <div style={{ textAlign: 'center' }}>
-            <button
+            <DynamicButton
+              variant="primary"
+              size="large"
               onClick={handleCompress}
-              style={{
-                backgroundColor: COLORS.primary,
-                color: COLORS.white,
-                border: 'none',
-                padding: '16px 32px',
-                borderRadius: '8px',
-                fontSize: '16px',
-                fontWeight: '600',
-                cursor: 'pointer',
-                transition: 'background-color 0.3s ease'
-              }}
+              icon={Archive}
+              fullWidth={false}
             >
               Compress PDF
-            </button>
+            </DynamicButton>
           </div>
         )}
 

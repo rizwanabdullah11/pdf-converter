@@ -1,7 +1,8 @@
 'use client';
 
-import { CheckCircle, AlertCircle, Loader2, Download } from 'lucide-react';
+import { CheckCircle, AlertCircle, Loader2, Download, RotateCcw } from 'lucide-react';
 import { COLORS } from '../constant';
+import { DynamicButton } from './index';
 
 export default function ProcessingStatus({ 
   status, 
@@ -118,65 +119,46 @@ export default function ProcessingStatus({
             flexWrap: 'wrap',
             justifyContent: 'center'
           }}>
-            <button
+            <DynamicButton
+              variant="primary"
+              size="medium"
               onClick={onDownload}
+              icon={Download}
               style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                backgroundColor: COLORS.primary,
-                color: COLORS.white,
-                border: 'none',
-                padding: '12px 24px',
-                borderRadius: '8px',
-                fontSize: '14px',
-                fontWeight: '600',
-                cursor: 'pointer',
-                transition: 'background-color 0.3s ease'
+                fontSize: '14px'
               }}
             >
-              <Download size={16} />
               Download {downloadFileName}
-            </button>
+            </DynamicButton>
             
             {onReset && (
-              <button
+              <DynamicButton
+                variant="outline"
+                size="medium"
                 onClick={onReset}
+                icon={RotateCcw}
                 style={{
-                  backgroundColor: 'transparent',
-                  color: COLORS.textSecondary,
-                  border: `1px solid ${COLORS.gray300}`,
-                  padding: '12px 24px',
-                  borderRadius: '8px',
-                  fontSize: '14px',
-                  fontWeight: '600',
-                  cursor: 'pointer',
-                  transition: 'all 0.3s ease'
+                  fontSize: '14px'
                 }}
               >
                 Process Another File
-              </button>
+              </DynamicButton>
             )}
           </div>
         )}
 
         {status === 'error' && onReset && (
-          <button
+          <DynamicButton
+            variant="primary"
+            size="medium"
             onClick={onReset}
+            icon={RotateCcw}
             style={{
-              backgroundColor: COLORS.primary,
-              color: COLORS.white,
-              border: 'none',
-              padding: '12px 24px',
-              borderRadius: '8px',
-              fontSize: '14px',
-              fontWeight: '600',
-              cursor: 'pointer',
-              transition: 'background-color 0.3s ease'
+              fontSize: '14px'
             }}
           >
             Try Again
-          </button>
+          </DynamicButton>
         )}
       </div>
     </div>

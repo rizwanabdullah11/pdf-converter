@@ -1,7 +1,9 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import { COLORS } from '../constant';
-import { Monitor, Smartphone, Building2 } from 'lucide-react';
+import { Monitor, Smartphone, Building2, Sparkles } from 'lucide-react';
+import { DynamicButton } from './index';
 
 // Icon mapping for dynamic rendering
 const iconMap = {
@@ -11,6 +13,15 @@ const iconMap = {
 };
 
 export default function FeaturesSection() {
+  const router = useRouter();
+
+  const handleExploreFeatures = () => {
+    // Scroll to tools section
+    const toolsSection = document.getElementById('tools-section');
+    if (toolsSection) {
+      toolsSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
   const features = [
     {
       icon: 'Monitor',
@@ -24,12 +35,13 @@ export default function FeaturesSection() {
       description: 'Your favorite tools, right in your pocket. Keep working on your projects anytime, anywhere.',
       color: COLORS.secondary
     },
-    {
-      icon: 'Building2',
-      title: 'Built for business',
-      description: 'Automate document management, onboard teams easily, and scale with flexible enterprise plans.',
-      color: COLORS.accent
-    }
+    // Commented out business/enterprise features
+    // {
+    //   icon: 'Building2',
+    //   title: 'Built for business',
+    //   description: 'Automate document management, onboard teams easily, and scale with flexible enterprise plans.',
+    //   color: COLORS.accent
+    // }
   ];
 
   return (
@@ -65,16 +77,16 @@ export default function FeaturesSection() {
       <div style={{
         maxWidth: '1200px',
         margin: '0 auto',
-        padding: '0 24px',
+        padding: '0 16px',
         position: 'relative',
         zIndex: 1
       }}>
         <div style={{
           textAlign: 'center',
-          marginBottom: '80px'
+          marginBottom: 'clamp(48px, 10vw, 80px)'
         }}>
           <h2 style={{
-            fontSize: 'clamp(32px, 4vw, 48px)',
+            fontSize: 'clamp(28px, 6vw, 48px)',
             fontWeight: '800',
             color: COLORS.textPrimary,
             marginBottom: '20px',
@@ -83,11 +95,12 @@ export default function FeaturesSection() {
             Work your way
           </h2>
           <p style={{
-            fontSize: '18px',
+            fontSize: 'clamp(14px, 3vw, 18px)',
             color: COLORS.textSecondary,
             maxWidth: '600px',
             margin: '0 auto',
-            lineHeight: '1.6'
+            lineHeight: '1.6',
+            padding: '0 16px'
           }}>
             Choose the platform that fits your workflow. From desktop power to mobile convenience.
           </p>
@@ -95,15 +108,15 @@ export default function FeaturesSection() {
         
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))',
-          gap: '40px'
+          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+          gap: 'clamp(24px, 5vw, 40px)'
         }}>
           {features.map((feature, index) => (
             <div 
               key={index} 
               style={{
                 backgroundColor: COLORS.white,
-                padding: '48px 36px',
+                padding: 'clamp(32px, 6vw, 48px) clamp(24px, 5vw, 36px)',
                 borderRadius: '24px',
                 textAlign: 'center',
                 boxShadow: '0 8px 30px rgba(0, 0, 0, 0.08)',
@@ -161,7 +174,7 @@ export default function FeaturesSection() {
                 </div>
                 
                 <h3 style={{
-                  fontSize: '24px',
+                  fontSize: 'clamp(20px, 4vw, 24px)',
                   fontWeight: '700',
                   color: COLORS.textPrimary,
                   marginBottom: '16px',
@@ -171,7 +184,7 @@ export default function FeaturesSection() {
                 </h3>
                 
                 <p style={{
-                  fontSize: '16px',
+                  fontSize: 'clamp(14px, 2.5vw, 16px)',
                   color: COLORS.textSecondary,
                   lineHeight: '1.7',
                   margin: 0
@@ -186,31 +199,22 @@ export default function FeaturesSection() {
         {/* Call to action */}
         <div style={{
           textAlign: 'center',
-          marginTop: '80px'
+          marginTop: 'clamp(48px, 10vw, 80px)'
         }}>
-          <button style={{
-            background: `linear-gradient(135deg, ${COLORS.primary} 0%, ${COLORS.primaryDark} 100%)`,
-            color: COLORS.white,
-            border: 'none',
-            padding: '18px 36px',
-            borderRadius: '16px',
-            fontSize: '16px',
-            fontWeight: '600',
-            cursor: 'pointer',
-            transition: 'all 0.3s ease',
-            boxShadow: '0 8px 25px rgba(229, 62, 62, 0.3)',
-            letterSpacing: '0.5px'
-          }}
-          onMouseEnter={(e) => {
-            e.target.style.transform = 'translateY(-3px)';
-            e.target.style.boxShadow = '0 12px 35px rgba(229, 62, 62, 0.4)';
-          }}
-          onMouseLeave={(e) => {
-            e.target.style.transform = 'translateY(0)';
-            e.target.style.boxShadow = '0 8px 25px rgba(229, 62, 62, 0.3)';
-          }}>
+          <DynamicButton
+            variant="primary"
+            size="large"
+            onClick={handleExploreFeatures}
+            icon={Sparkles}
+            style={{
+              padding: 'clamp(14px 24px, 4vw, 18px 36px)',
+              fontSize: 'clamp(14px, 3vw, 16px)',
+              borderRadius: '16px',
+              letterSpacing: '0.5px'
+            }}
+          >
             Explore All Features
-          </button>
+          </DynamicButton>
         </div>
       </div>
     </section>

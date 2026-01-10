@@ -14,11 +14,11 @@ export default function ToolCard({ tool, onClick }) {
         backgroundColor: COLORS.white,
         border: `1px solid ${COLORS.border}`,
         borderRadius: '20px',
-        padding: '32px 24px',
+        padding: 'clamp(20px, 5vw, 32px) clamp(16px, 4vw, 24px)',
         cursor: 'pointer',
         transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
         position: 'relative',
-        minHeight: '240px',
+        minHeight: 'clamp(220px, 25vw, 240px)',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
@@ -144,20 +144,20 @@ export default function ToolCard({ tool, onClick }) {
           )}
         </div>
         
-        <h3 style={{
-          fontSize: '20px',
-          fontWeight: '700',
-          color: COLORS.textPrimary,
-          margin: '0 0 12px 0',
-          lineHeight: '1.3',
-          letterSpacing: '-0.5px'
-        }}>
-          {tool.name}
-        </h3>
+          <h3 style={{
+            fontSize: 'clamp(16px, 4vw, 20px)',
+            fontWeight: '700',
+            color: COLORS.textPrimary,
+            margin: '0 0 12px 0',
+            lineHeight: '1.3',
+            letterSpacing: '-0.5px'
+          }}>
+            {tool.name}
+          </h3>
       </div>
       
       <p style={{
-        fontSize: '14px',
+        fontSize: 'clamp(12px, 2.5vw, 14px)',
         color: COLORS.textSecondary,
         lineHeight: '1.5',
         margin: 0,

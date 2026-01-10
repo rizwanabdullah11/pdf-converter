@@ -8,8 +8,8 @@ export default function CategoryFilter({ activeCategory, onCategoryChange }) {
   return (
     <div style={{
       display: 'flex',
-      gap: '12px',
-      marginBottom: '48px',
+      gap: 'clamp(8px, 2vw, 12px)',
+      marginBottom: 'clamp(32px, 6vw, 48px)',
       flexWrap: 'wrap',
       justifyContent: 'center',
       padding: '0 16px'
@@ -19,14 +19,14 @@ export default function CategoryFilter({ activeCategory, onCategoryChange }) {
           key={category}
           onClick={() => onCategoryChange(category)}
           style={{
-            padding: '14px 28px',
+            padding: 'clamp(10px 16px, 3vw, 14px 28px)',
             border: 'none',
             background: activeCategory === category 
               ? `linear-gradient(135deg, ${COLORS.primary} 0%, ${COLORS.primaryDark} 100%)`
               : COLORS.white,
             color: activeCategory === category ? COLORS.white : COLORS.textSecondary,
             borderRadius: '30px',
-            fontSize: '14px',
+            fontSize: 'clamp(12px, 2.5vw, 14px)',
             fontWeight: '600',
             cursor: 'pointer',
             transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
@@ -36,7 +36,8 @@ export default function CategoryFilter({ activeCategory, onCategoryChange }) {
               : '0 2px 8px rgba(0, 0, 0, 0.08)',
             letterSpacing: '0.5px',
             position: 'relative',
-            overflow: 'hidden'
+            overflow: 'hidden',
+            minWidth: 'fit-content'
           }}
           onMouseEnter={(e) => {
             if (activeCategory !== category) {
