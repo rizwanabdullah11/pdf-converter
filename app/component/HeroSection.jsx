@@ -74,7 +74,7 @@ export default function HeroSection() {
       <div style={{
         maxWidth: '900px',
         margin: '0 auto',
-        padding: '0 24px',
+        padding: '0 16px',
         position: 'relative',
         zIndex: 1
       }}>
@@ -132,7 +132,7 @@ export default function HeroSection() {
         
         <div style={{
           display: 'flex',
-          gap: '20px',
+          gap: 'clamp(12px, 3vw, 20px)',
           justifyContent: 'center',
           flexWrap: 'wrap',
           marginBottom: '64px'
@@ -143,10 +143,11 @@ export default function HeroSection() {
             onClick={handleStartCrafting}
             icon={Wrench}
             style={{
-              padding: '20px 40px',
-              fontSize: '18px',
+              padding: 'clamp(16px 24px, 4vw, 20px 40px)',
+              fontSize: 'clamp(14px, 3vw, 18px)',
               borderRadius: '16px',
-              letterSpacing: '0.5px'
+              letterSpacing: '0.5px',
+              minWidth: '160px'
             }}
           >
             Start Crafting PDFs
@@ -158,9 +159,10 @@ export default function HeroSection() {
             onClick={handleExploreTools}
             icon={Play}
             style={{
-              padding: '20px 40px',
-              fontSize: '18px',
-              borderRadius: '16px'
+              padding: 'clamp(16px 24px, 4vw, 20px 40px)',
+              fontSize: 'clamp(14px, 3vw, 18px)',
+              borderRadius: '16px',
+              minWidth: '140px'
             }}
           >
             Explore Tools
@@ -172,16 +174,16 @@ export default function HeroSection() {
           display: 'flex',
           justifyContent: 'center',
           alignItems: 'center',
-          gap: '48px',
+          gap: 'clamp(16px, 5vw, 48px)',
           flexWrap: 'wrap',
           opacity: 0.8
         }}>
           <div style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '10px',
+            gap: '8px',
             color: COLORS.textMuted,
-            fontSize: '15px',
+            fontSize: 'clamp(12px, 2.5vw, 15px)',
             fontWeight: '600'
           }}>
             <div style={{
@@ -192,16 +194,16 @@ export default function HeroSection() {
               alignItems: 'center',
               justifyContent: 'center'
             }}>
-              <Shield size={16} color="white" />
+              <Shield size={14} color="white" />
             </div>
             Bank-Level Security
           </div>
           <div style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '10px',
+            gap: '8px',
             color: COLORS.textMuted,
-            fontSize: '15px',
+            fontSize: 'clamp(12px, 2.5vw, 15px)',
             fontWeight: '600'
           }}>
             <div style={{
@@ -212,16 +214,16 @@ export default function HeroSection() {
               alignItems: 'center',
               justifyContent: 'center'
             }}>
-              <Zap size={16} color="white" />
+              <Zap size={14} color="white" />
             </div>
             Lightning Fast Processing
           </div>
           <div style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '10px',
+            gap: '8px',
             color: COLORS.textMuted,
-            fontSize: '15px',
+            fontSize: 'clamp(12px, 2.5vw, 15px)',
             fontWeight: '600'
           }}>
             <div style={{
@@ -232,7 +234,7 @@ export default function HeroSection() {
               alignItems: 'center',
               justifyContent: 'center'
             }}>
-              <Star size={16} color="white" />
+              <Star size={14} color="white" />
             </div>
             Free to Use
           </div>

@@ -47,7 +47,7 @@ export default function Header() {
       <div style={{
         maxWidth: '1200px',
         margin: '0 auto',
-        padding: '0 24px',
+        padding: '0 16px',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center'
@@ -55,40 +55,40 @@ export default function Header() {
         <div style={{
           display: 'flex',
           alignItems: 'center',
-          gap: '12px',
+          gap: '8px',
           cursor: 'pointer'
         }}
         onClick={() => router.push('/')}>
           <div style={{
-            width: '44px',
-            height: '44px',
+            width: '36px',
+            height: '36px',
             background: `linear-gradient(135deg, ${COLORS.primary} 0%, ${COLORS.accent} 100%)`,
-            borderRadius: '14px',
+            borderRadius: '12px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             boxShadow: `0 4px 12px ${COLORS.primary}30`,
             position: 'relative'
           }}>
-            <Wrench size={20} color="white" />
+            <Wrench size={16} color="white" />
             <div style={{
               position: 'absolute',
               top: '-2px',
               right: '-2px',
-              width: '14px',
-              height: '14px',
+              width: '12px',
+              height: '12px',
               background: `linear-gradient(135deg, ${COLORS.secondary} 0%, ${COLORS.warning} 100%)`,
               borderRadius: '50%',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center'
             }}>
-              <Zap size={8} color="white" />
+              <Zap size={6} color="white" />
             </div>
           </div>
           <div>
             <div style={{
-              fontSize: '24px',
+              fontSize: 'clamp(18px, 4vw, 24px)',
               fontWeight: '800',
               background: `linear-gradient(135deg, ${COLORS.primary} 0%, ${COLORS.accent} 100%)`,
               WebkitBackgroundClip: 'text',
@@ -99,7 +99,7 @@ export default function Header() {
               {APP_CONFIG.name}
             </div>
             <div style={{
-              fontSize: '10px',
+              fontSize: 'clamp(8px, 2vw, 10px)',
               color: COLORS.secondary,
               fontWeight: '600',
               textTransform: 'uppercase',
@@ -113,7 +113,7 @@ export default function Header() {
         
         <nav style={{
           display: 'flex',
-          gap: '32px',
+          gap: '12px',
           alignItems: 'center'
         }}>
           {/* Removed extra navigation items - keeping it simple */}
@@ -149,15 +149,16 @@ export default function Header() {
                 style={{
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '8px',
+                  gap: '6px',
                   background: 'transparent',
                   border: `2px solid ${COLORS.border}`,
                   borderRadius: '12px',
-                  padding: '8px 16px',
+                  padding: '6px 12px',
                   cursor: 'pointer',
                   transition: 'all 0.2s ease',
                   color: COLORS.textPrimary,
-                  fontWeight: '600'
+                  fontWeight: '600',
+                  fontSize: 'clamp(12px, 2.5vw, 14px)'
                 }}
                 onMouseEnter={(e) => {
                   e.target.style.borderColor = COLORS.primary;
@@ -169,21 +170,23 @@ export default function Header() {
                 }}
               >
                 <div style={{
-                  width: '32px',
-                  height: '32px',
+                  width: '28px',
+                  height: '28px',
                   borderRadius: '50%',
                   background: `linear-gradient(135deg, ${COLORS.primary} 0%, ${COLORS.accent} 100%)`,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   color: COLORS.white,
-                  fontSize: '14px',
+                  fontSize: '12px',
                   fontWeight: 'bold'
                 }}>
                   {user?.name?.charAt(0).toUpperCase() || 'U'}
                 </div>
-                <span>{user?.name || 'User'}</span>
-                <ChevronDown size={16} />
+                <span className="user-name-text">
+                  {user?.name || 'User'}
+                </span>
+                <ChevronDown size={14} />
               </button>
 
               {/* User Dropdown Menu */}
@@ -282,22 +285,32 @@ export default function Header() {
           ) : (
             <div style={{
               display: 'flex',
-              gap: '12px',
+              gap: '8px',
               alignItems: 'center'
             }}>
               <DynamicButton
                 variant="ghost"
-                size="medium"
+                size="small"
                 onClick={handleLogin}
                 icon={User}
+                style={{
+                  fontSize: 'clamp(12px, 2.5vw, 14px)',
+                  padding: '8px 12px'
+                }}
               >
-                Sign In
+                <span className="auth-button-text">
+                  Sign In
+                </span>
               </DynamicButton>
               
               <DynamicButton
                 variant="primary"
-                size="medium"
+                size="small"
                 onClick={handleRegister}
+                style={{
+                  fontSize: 'clamp(12px, 2.5vw, 14px)',
+                  padding: '8px 12px'
+                }}
               >
                 Get Started
               </DynamicButton>
@@ -320,6 +333,25 @@ export default function Header() {
           onClick={() => setShowUserMenu(false)}
         />
       )}
+
+      <style jsx>{`
+        @media (max-width: 480px) {
+          .user-name-text {
+            display: none;
+          }
+          .auth-button-text {
+            display: none;
+          }
+        }
+        @media (min-width: 481px) {
+          .user-name-text {
+            display: block;
+          }
+          .auth-button-text {
+            display: block;
+          }
+        }
+      `}</style>
     </header>
   );
 }

@@ -54,33 +54,36 @@ export default function SplitPDFPage() {
     <div style={{
       minHeight: '100vh',
       backgroundColor: COLORS.backgroundSecondary,
-      padding: '40px 0'
+      padding: 'clamp(20px, 5vw, 40px) 0'
     }}>
       <div style={{
         maxWidth: '800px',
         margin: '0 auto',
-        padding: '0 20px'
+        padding: '0 16px'
       }}>
         <div style={{
           textAlign: 'center',
-          marginBottom: '40px'
+          marginBottom: 'clamp(24px, 6vw, 40px)'
         }}>
           <h1 style={{
-            fontSize: '36px',
+            fontSize: 'clamp(24px, 6vw, 36px)',
             fontWeight: 'bold',
             color: COLORS.textPrimary,
             marginBottom: '16px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: '12px'
+            gap: 'clamp(8px, 2vw, 12px)',
+            flexWrap: 'wrap'
           }}>
-            <Scissors size={36} color={COLORS.primary} /> Split PDF
+            <Scissors size={32} color={COLORS.primary} /> 
+            Split PDF
           </h1>
           <p style={{
-            fontSize: '18px',
+            fontSize: 'clamp(14px, 3vw, 18px)',
             color: COLORS.textSecondary,
-            lineHeight: '1.6'
+            lineHeight: '1.6',
+            padding: '0 16px'
           }}>
             Separate one page or a whole set for easy conversion into independent PDF files.
           </p>
@@ -89,7 +92,7 @@ export default function SplitPDFPage() {
         <div style={{
           backgroundColor: COLORS.white,
           borderRadius: '16px',
-          padding: '32px',
+          padding: 'clamp(20px, 5vw, 32px)',
           marginBottom: '24px'
         }}>
           <FileUpload

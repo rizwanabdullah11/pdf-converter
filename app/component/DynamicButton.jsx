@@ -24,37 +24,59 @@ export default function DynamicButton({
             ? COLORS.textSecondary 
             : `linear-gradient(135deg, ${COLORS.primary} 0%, ${COLORS.accent} 100%)`,
           color: COLORS.white,
-          border: 'none'
+          border: 'none',
+          boxShadow: disabled || loading 
+            ? 'none' 
+            : `0 4px 15px ${COLORS.primary}30`,
+          '--hover-shadow': `0 8px 25px ${COLORS.primary}40`,
+          '--hover-transform': 'translateY(-2px) scale(1.02)'
         };
       case 'secondary':
         return {
           background: COLORS.white,
           color: COLORS.primary,
-          border: `2px solid ${COLORS.primary}`
+          border: `2px solid ${COLORS.primary}`,
+          boxShadow: '0 2px 8px rgba(0, 0, 0, 0.08)',
+          '--hover-bg': `${COLORS.primary}10`,
+          '--hover-shadow': '0 6px 20px rgba(0, 0, 0, 0.15)',
+          '--hover-transform': 'translateY(-1px)'
         };
       case 'outline':
         return {
           background: 'transparent',
           color: COLORS.textPrimary,
-          border: `2px solid ${COLORS.border}`
+          border: `2px solid ${COLORS.border}`,
+          boxShadow: 'none',
+          '--hover-border': COLORS.primary,
+          '--hover-bg': `${COLORS.primary}05`,
+          '--hover-transform': 'translateY(-1px)'
         };
       case 'ghost':
         return {
           background: 'transparent',
           color: COLORS.textPrimary,
-          border: 'none'
+          border: 'none',
+          boxShadow: 'none',
+          '--hover-bg': `${COLORS.textSecondary}10`,
+          '--hover-transform': 'scale(1.05)'
         };
       case 'danger':
         return {
           background: disabled || loading ? COLORS.textSecondary : '#ef4444',
           color: COLORS.white,
-          border: 'none'
+          border: 'none',
+          boxShadow: disabled || loading ? 'none' : '0 4px 15px rgba(239, 68, 68, 0.3)',
+          '--hover-shadow': '0 8px 25px rgba(239, 68, 68, 0.4)',
+          '--hover-transform': 'translateY(-2px) scale(1.02)'
         };
       case 'success':
         return {
           background: disabled || loading ? COLORS.textSecondary : '#10b981',
           color: COLORS.white,
-          border: 'none'
+          border: 'none',
+          boxShadow: disabled || loading ? 'none' : '0 4px 15px rgba(16, 185, 129, 0.3)',
+          '--hover-shadow': '0 8px 25px rgba(16, 185, 129, 0.4)',
+          '--hover-transform': 'translateY(-2px) scale(1.02)'
         };
       default:
         return {
@@ -71,25 +93,29 @@ export default function DynamicButton({
         return {
           padding: '8px 16px',
           fontSize: '14px',
-          borderRadius: '8px'
+          borderRadius: '8px',
+          minHeight: '36px'
         };
       case 'medium':
         return {
           padding: '12px 24px',
           fontSize: '16px',
-          borderRadius: '10px'
+          borderRadius: '10px',
+          minHeight: '44px'
         };
       case 'large':
         return {
           padding: '16px 32px',
           fontSize: '18px',
-          borderRadius: '12px'
+          borderRadius: '12px',
+          minHeight: '52px'
         };
       default:
         return {
           padding: '12px 24px',
           fontSize: '16px',
-          borderRadius: '10px'
+          borderRadius: '10px',
+          minHeight: '44px'
         };
     }
   };
@@ -106,6 +132,8 @@ export default function DynamicButton({
     position: 'relative',
     overflow: 'hidden',
     width: fullWidth ? '100%' : 'auto',
+    textDecoration: 'none',
+    userSelect: 'none',
     ...getSizeStyles(),
     ...getVariantStyles(),
     ...style
@@ -114,7 +142,7 @@ export default function DynamicButton({
   const handleClick = (e) => {
     if (disabled || loading) return;
     
-    // Add ripple effect
+    // Enhanced ripple effect
     const button = e.currentTarget;
     const rect = button.getBoundingClientRect();
     const size = Math.max(rect.width, rect.height);
@@ -128,11 +156,12 @@ export default function DynamicButton({
       height: ${size}px;
       left: ${x}px;
       top: ${y}px;
-      background: rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.4);
       border-radius: 50%;
       transform: scale(0);
       animation: ripple 0.6s linear;
       pointer-events: none;
+      z-index: 1;
     `;
     
     button.appendChild(ripple);
@@ -150,31 +179,25 @@ export default function DynamicButton({
     if (disabled || loading) return;
     
     const button = e.currentTarget;
+    const variantStyles = getVariantStyles();
     
-    switch (variant) {
-      case 'primary':
-        button.style.transform = 'translateY(-2px)';
-        button.style.boxShadow = `0 8px 25px ${COLORS.primary}40`;
-        break;
-      case 'secondary':
-        button.style.backgroundColor = `${COLORS.primary}10`;
-        button.style.transform = 'translateY(-1px)';
-        break;
-      case 'outline':
-        button.style.backgroundColor = `${COLORS.border}20`;
-        button.style.borderColor = COLORS.primary;
-        break;
-      case 'ghost':
-        button.style.backgroundColor = `${COLORS.textSecondary}10`;
-        break;
-      case 'danger':
-        button.style.transform = 'translateY(-2px)';
-        button.style.boxShadow = '0 8px 25px rgba(239, 68, 68, 0.4)';
-        break;
-      case 'success':
-        button.style.transform = 'translateY(-2px)';
-        button.style.boxShadow = '0 8px 25px rgba(16, 185, 129, 0.4)';
-        break;
+    // Apply hover effects based on variant
+    if (variantStyles['--hover-transform']) {
+      button.style.transform = variantStyles['--hover-transform'];
+    }
+    if (variantStyles['--hover-shadow']) {
+      button.style.boxShadow = variantStyles['--hover-shadow'];
+    }
+    if (variantStyles['--hover-bg']) {
+      button.style.backgroundColor = variantStyles['--hover-bg'];
+    }
+    if (variantStyles['--hover-border']) {
+      button.style.borderColor = variantStyles['--hover-border'];
+    }
+
+    // Add glow effect for primary buttons
+    if (variant === 'primary' && !disabled && !loading) {
+      button.style.filter = 'brightness(1.1)';
     }
   };
 
@@ -182,21 +205,36 @@ export default function DynamicButton({
     if (disabled || loading) return;
     
     const button = e.currentTarget;
-    button.style.transform = 'translateY(0)';
-    button.style.boxShadow = 'none';
+    const variantStyles = getVariantStyles();
     
-    switch (variant) {
-      case 'secondary':
-        button.style.backgroundColor = COLORS.white;
-        break;
-      case 'outline':
-        button.style.backgroundColor = 'transparent';
-        button.style.borderColor = COLORS.border;
-        break;
-      case 'ghost':
-        button.style.backgroundColor = 'transparent';
-        break;
+    // Reset to original styles
+    button.style.transform = 'translateY(0) scale(1)';
+    button.style.boxShadow = variantStyles.boxShadow || 'none';
+    button.style.filter = 'none';
+    
+    // Reset background and border for specific variants
+    if (variant === 'secondary') {
+      button.style.backgroundColor = COLORS.white;
+    } else if (variant === 'outline') {
+      button.style.backgroundColor = 'transparent';
+      button.style.borderColor = COLORS.border;
+    } else if (variant === 'ghost') {
+      button.style.backgroundColor = 'transparent';
     }
+  };
+
+  const handleFocus = (e) => {
+    if (disabled || loading) return;
+    
+    const button = e.currentTarget;
+    button.style.outline = `2px solid ${COLORS.primary}40`;
+    button.style.outlineOffset = '2px';
+  };
+
+  const handleBlur = (e) => {
+    const button = e.currentTarget;
+    button.style.outline = 'none';
+    button.style.outlineOffset = '0';
   };
 
   return (
@@ -207,28 +245,63 @@ export default function DynamicButton({
         onClick={handleClick}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
+        onFocus={handleFocus}
+        onBlur={handleBlur}
         disabled={disabled || loading}
         {...props}
       >
+        {/* Background shine effect */}
+        <div 
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: '-100%',
+            width: '100%',
+            height: '100%',
+            background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent)',
+            transition: 'left 0.5s ease',
+            zIndex: 0,
+            pointerEvents: 'none'
+          }}
+          className="shine-effect"
+        />
+
+        {/* Loading spinner */}
         {loading && (
-          <div style={{
-            width: '20px',
-            height: '20px',
-            border: '2px solid transparent',
-            borderTop: '2px solid currentColor',
-            borderRadius: '50%',
-            animation: 'spin 1s linear infinite'
-          }} />
+          <div 
+            style={{
+              width: size === 'small' ? '16px' : size === 'large' ? '24px' : '20px',
+              height: size === 'small' ? '16px' : size === 'large' ? '24px' : '20px',
+              border: '2px solid transparent',
+              borderTop: '2px solid currentColor',
+              borderRadius: '50%',
+              animation: 'spin 1s linear infinite',
+              zIndex: 2
+            }}
+          />
         )}
         
+        {/* Icon */}
         {!loading && Icon && iconPosition === 'left' && (
-          <Icon size={size === 'small' ? 16 : size === 'large' ? 24 : 20} />
+          <Icon 
+            size={size === 'small' ? 16 : size === 'large' ? 24 : 20} 
+            style={{ zIndex: 2 }}
+          />
         )}
         
-        {!loading && children}
+        {/* Button text */}
+        {!loading && (
+          <span style={{ zIndex: 2, position: 'relative' }}>
+            {children}
+          </span>
+        )}
         
+        {/* Right icon */}
         {!loading && Icon && iconPosition === 'right' && (
-          <Icon size={size === 'small' ? 16 : size === 'large' ? 24 : 20} />
+          <Icon 
+            size={size === 'small' ? 16 : size === 'large' ? 24 : 20}
+            style={{ zIndex: 2 }}
+          />
         )}
       </button>
 
@@ -243,6 +316,30 @@ export default function DynamicButton({
             transform: scale(4);
             opacity: 0;
           }
+        }
+
+        button:hover .shine-effect {
+          left: 100%;
+        }
+
+        button:active {
+          transform: scale(0.98) !important;
+        }
+
+        button:disabled {
+          opacity: 0.6;
+          cursor: not-allowed;
+        }
+
+        /* Focus styles for accessibility */
+        button:focus-visible {
+          outline: 2px solid ${COLORS.primary};
+          outline-offset: 2px;
+        }
+
+        /* Smooth transitions for all states */
+        button * {
+          transition: inherit;
         }
       `}</style>
     </>

@@ -102,12 +102,12 @@ export default function RegisterPage() {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      padding: '20px'
+      padding: 'clamp(16px, 4vw, 20px)'
     }}>
       <div style={{
         backgroundColor: COLORS.white,
         borderRadius: '20px',
-        padding: '48px',
+        padding: 'clamp(24px, 6vw, 48px)',
         width: '100%',
         maxWidth: '480px',
         boxShadow: '0 20px 40px rgba(0, 0, 0, 0.1)'
@@ -115,7 +115,7 @@ export default function RegisterPage() {
         {/* Header */}
         <div style={{
           textAlign: 'center',
-          marginBottom: '40px'
+          marginBottom: 'clamp(24px, 6vw, 40px)'
         }}>
           <div style={{
             display: 'flex',
@@ -124,19 +124,19 @@ export default function RegisterPage() {
             marginBottom: '24px'
           }}>
             <div style={{
-              width: '64px',
-              height: '64px',
+              width: 'clamp(48px, 12vw, 64px)',
+              height: 'clamp(48px, 12vw, 64px)',
               background: `linear-gradient(135deg, ${COLORS.primary} 0%, ${COLORS.accent} 100%)`,
               borderRadius: '16px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center'
             }}>
-              <UserPlus size={28} color={COLORS.white} />
+              <UserPlus size={26} color={COLORS.white} />
             </div>
           </div>
           <h1 style={{
-            fontSize: '32px',
+            fontSize: 'clamp(24px, 6vw, 32px)',
             fontWeight: 'bold',
             color: COLORS.textPrimary,
             marginBottom: '8px'
@@ -144,7 +144,7 @@ export default function RegisterPage() {
             Create Account
           </h1>
           <p style={{
-            fontSize: '16px',
+            fontSize: 'clamp(14px, 3vw, 16px)',
             color: COLORS.textSecondary
           }}>
             Join us to access all PDF tools

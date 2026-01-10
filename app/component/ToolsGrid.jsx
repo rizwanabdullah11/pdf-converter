@@ -1,20 +1,22 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { COLORS, PDF_TOOLS, TOOL_CATEGORIES } from '../constant';
 import ToolCard from './ToolCard';
 import CategoryFilter from './CategoryFilter';
 
 export default function ToolsGrid() {
   const [activeCategory, setActiveCategory] = useState(TOOL_CATEGORIES.ALL);
+  const router = useRouter();
 
   const filteredTools = activeCategory === TOOL_CATEGORIES.ALL 
     ? PDF_TOOLS 
     : PDF_TOOLS.filter(tool => tool.category === activeCategory);
 
   const handleToolClick = (tool) => {
-    // Navigate to the tool page
-    window.location.href = `/features/${tool.id}`;
+    // Navigate to the tool page using Next.js router
+    router.push(`/features/${tool.id}`);
   };
 
   return (
@@ -40,16 +42,16 @@ export default function ToolsGrid() {
       <div style={{
         maxWidth: '1200px',
         margin: '0 auto',
-        padding: '0 24px',
+        padding: '0 16px',
         position: 'relative',
         zIndex: 1
       }}>
         <div style={{
           textAlign: 'center',
-          marginBottom: '64px'
+          marginBottom: 'clamp(32px, 8vw, 64px)'
         }}>
           <h2 style={{
-            fontSize: 'clamp(32px, 4vw, 48px)',
+            fontSize: 'clamp(28px, 6vw, 48px)',
             fontWeight: '800',
             color: COLORS.textPrimary,
             marginBottom: '16px',
@@ -58,11 +60,12 @@ export default function ToolsGrid() {
             All the PDF tools you need
           </h2>
           <p style={{
-            fontSize: '18px',
+            fontSize: 'clamp(14px, 3vw, 18px)',
             color: COLORS.textSecondary,
             maxWidth: '600px',
             margin: '0 auto',
-            lineHeight: '1.6'
+            lineHeight: '1.6',
+            padding: '0 16px'
           }}>
             Choose from our comprehensive suite of PDF tools to handle any document task with ease and precision.
           </p>
@@ -75,9 +78,9 @@ export default function ToolsGrid() {
         
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
-          gap: '32px',
-          marginTop: '48px'
+          gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
+          gap: 'clamp(16px, 4vw, 32px)',
+          marginTop: 'clamp(24px, 6vw, 48px)'
         }}>
           {filteredTools.map((tool, index) => (
             <div

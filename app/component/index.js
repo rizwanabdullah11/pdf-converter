@@ -10,3 +10,4 @@ export { default as TestimonialsSection } from './TestimonialsSection';
 export { default as CTASection } from './CTASection';
 export { default as DynamicButton } from './DynamicButton';
 export { default as ProcessingStatus } from './ProcessingStatus';
+export { default as ButtonShowcase } from './ButtonShowcase';

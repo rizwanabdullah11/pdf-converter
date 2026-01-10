@@ -70,7 +70,7 @@ export default function CTASection() {
       <div style={{
         maxWidth: '900px',
         margin: '0 auto',
-        padding: '0 24px',
+        padding: '0 16px',
         textAlign: 'center',
         position: 'relative',
         zIndex: 1
@@ -110,7 +110,7 @@ export default function CTASection() {
         
         <div style={{
           display: 'flex',
-          gap: '24px',
+          gap: 'clamp(12px, 4vw, 24px)',
           justifyContent: 'center',
           flexWrap: 'wrap',
           marginBottom: '48px'
@@ -124,11 +124,12 @@ export default function CTASection() {
               backgroundColor: COLORS.white,
               background: `linear-gradient(135deg, ${COLORS.white} 0%, ${COLORS.gray50} 100%)`,
               color: COLORS.primary,
-              padding: '22px 44px',
-              fontSize: '18px',
+              padding: 'clamp(16px 24px, 4vw, 22px 44px)',
+              fontSize: 'clamp(14px, 3vw, 18px)',
               borderRadius: '18px',
               letterSpacing: '0.5px',
-              fontWeight: '800'
+              fontWeight: '800',
+              minWidth: '160px'
             }}
           >
             Start Processing PDFs
@@ -143,10 +144,11 @@ export default function CTASection() {
               backgroundColor: 'transparent',
               color: COLORS.white,
               border: '3px solid rgba(255,255,255,0.3)',
-              padding: '22px 44px',
-              fontSize: '18px',
+              padding: 'clamp(16px 24px, 4vw, 22px 44px)',
+              fontSize: 'clamp(14px, 3vw, 18px)',
               borderRadius: '18px',
-              backdropFilter: 'blur(10px)'
+              backdropFilter: 'blur(10px)',
+              minWidth: '140px'
             }}
           >
             View All Tools
@@ -158,41 +160,41 @@ export default function CTASection() {
           display: 'flex',
           justifyContent: 'center',
           alignItems: 'center',
-          gap: '48px',
+          gap: 'clamp(16px, 5vw, 48px)',
           flexWrap: 'wrap',
           opacity: 0.9
         }}>
           <div style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '10px',
+            gap: '8px',
             color: 'rgba(255,255,255,0.9)',
-            fontSize: '15px',
+            fontSize: 'clamp(12px, 2.5vw, 15px)',
             fontWeight: '600'
           }}>
-            <span style={{ fontSize: '20px' }}><Shield size={20} /></span>
+            <span style={{ fontSize: 'clamp(16px, 3vw, 20px)' }}><Shield size={16} /></span>
             Bank-Level Encryption
           </div>
           <div style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '10px',
+            gap: '8px',
             color: 'rgba(255,255,255,0.9)',
-            fontSize: '15px',
+            fontSize: 'clamp(12px, 2.5vw, 15px)',
             fontWeight: '600'
           }}>
-            <span style={{ fontSize: '20px' }}><Zap size={20} /></span>
+            <span style={{ fontSize: 'clamp(16px, 3vw, 20px)' }}><Zap size={16} /></span>
             Instant Processing
           </div>
           <div style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '10px',
+            gap: '8px',
             color: 'rgba(255,255,255,0.9)',
-            fontSize: '15px',
+            fontSize: 'clamp(12px, 2.5vw, 15px)',
             fontWeight: '600'
           }}>
-            <span style={{ fontSize: '20px' }}><Star size={20} /></span>
+            <span style={{ fontSize: 'clamp(16px, 3vw, 20px)' }}><Star size={16} /></span>
             Free Quality Tools
           </div>
         </div>
